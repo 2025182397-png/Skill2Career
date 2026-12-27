@@ -13,3 +13,4 @@ venv/
 .vscode/
 *_backup.html
 data/*.csv
+!database/skill2career.db
