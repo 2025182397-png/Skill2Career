@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+*.zip
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*_backup.py
+.vscode/
+*_backup.html
+data/*.csv

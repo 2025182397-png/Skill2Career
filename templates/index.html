@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill2Career | Home</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            Skill2Career
+        </a>
+
+        <nav class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="/assessment">Assessment</a>
+            <a href="/results">Results</a>
+            <a href="/profile">Profile</a>
+        </nav>
+
+    </header>
+
+    <!-- Homepage Content -->
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                Personalised Career Guidance System
+            </span>
+
+            <h1>
+                Discover<br>
+                Your Career Path<br>
+                with <span>Skill2Career</span>
+            </h1>
+
+            <p>
+                Get personalised career recommendations
+                based on your academic background,
+                experience and skills profile.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/field" class="btn-primary">
+                    Get Started →
+                </a>
+
+                <a href="#about" class="btn-secondary">
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='career-hero.png') }}"
+                 alt="Student exploring career opportunities">
+        </div>
+
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+
+        <h2>About Skill2Career</h2>
+
+        <p>
+            Skill2Career is an expert system designed
+            to help university students discover suitable
+            career paths based on their academic
+            background, experience and skills.
+        </p>
+
+    </section>
+
+</body>
+</html>

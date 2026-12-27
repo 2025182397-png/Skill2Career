@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill2Career | Career Recommendations</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            Skill2Career
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/assessment">Assessment</a>
+            <a href="/results" class="active">Results</a>
+            <a href="/profile">Profile</a>
+        </nav>
+
+    </header>
+
+    <main class="results-page">
+
+        <!-- Progress Indicator -->
+        <div class="step-progress">
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Field</span>
+            </div>
+
+            <div class="step-line completed-line"></div>
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Profile</span>
+            </div>
+
+            <div class="step-line completed-line"></div>
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Assessment</span>
+            </div>
+
+            <div class="step-line completed-line"></div>
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Results</span>
+            </div>
+
+        </div>
+
+        <!-- Page Heading -->
+        <div class="page-heading">
+
+            <h1>Your Career Recommendations</h1>
+
+            <p>
+                Discover career paths that align with your
+                skills and academic background.
+            </p>
+
+        </div>
+
+        <div class="results-container">
+
+            <!-- Student Profile -->
+            <div class="result-profile-card">
+
+                <div class="result-avatar">♙</div>
+
+                <div class="result-profile-info">
+
+                    <h2>{{ student_info.full_name }}</h2>
+
+                    <p>
+                        {{ academic_field }} ·
+                        {{ student_info.study_level }} ·
+                        Year {{ student_info.current_year }}
+                    </p>
+
+                    <p>
+                        Expected Graduation:
+                        {{ student_info.expected_graduation_year }}
+                    </p>
+
+                </div>
+
+                <span class="profile-verified">✓</span>
+
+            </div>
+
+            <!-- Career Recommendations -->
+            <div class="results-section">
+
+                <h2 class="results-section-title">
+                    Recommended Career Paths
+                </h2>
+
+                <p class="results-section-description">
+                    Based on your assessment and matched
+                    career rules.
+                </p>
+
+                {% if result.explanations %}
+
+                    {% for career in result.explanations %}
+
+                    <div class="career-result-card
+                         {% if loop.first %}top-career{% endif %}">
+
+                        <div class="career-result-header">
+
+                            <div class="career-rank">
+                                {{ loop.index }}
+                            </div>
+
+                            <div class="career-result-info">
+
+                                <span class="recommendation-label">
+                                    Recommendation {{ loop.index }}
+                                </span>
+
+                                <h3>{{ career.career }}</h3>
+
+                            </div>
+
+                            <span class="career-award">☆</span>
+
+                        </div>
+
+                        <!-- Explanation Facility -->
+                        <div class="career-explanation">
+
+                            <h4>Why This Career?</h4>
+
+                            <p>{{ career.explanation }}</p>
+
+                        </div>
+
+                        <!-- Matched Rule Conditions -->
+                        <div class="matched-conditions">
+
+                            <h4>Your Matched Qualifications</h4>
+
+                            <div class="condition-list">
+
+                                {% for condition in career.matched_conditions %}
+
+                                <div class="condition-item">
+
+                                    <span class="condition-check">
+                                        ✓
+                                    </span>
+
+                                    <span>{{ condition }}</span>
+
+                                </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                        <div class="matched-rule">
+
+                            <span>✓ All rule conditions matched</span>
+
+                            <span>Rule {{ career.rule_id }}</span>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <!-- No Matching Career -->
+                    <div class="no-results-card">
+
+                        <div class="no-results-icon">ⓘ</div>
+
+                        <h3>No Exact Career Match Found</h3>
+
+                        <p>
+                            Your current assessment profile does
+                            not fully match the available career
+                            rules in our knowledge base.
+                        </p>
+
+                        <p>
+                            Explore the personal development
+                            suggestions below to strengthen
+                            your career readiness.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Development Suggestions -->
+            <div class="results-section">
+
+                <h2 class="results-section-title">
+                    Personal Development Suggestions
+                </h2>
+
+                <p class="results-section-description">
+                    Recommended areas to improve your
+                    career readiness.
+                </p>
+
+                <div class="development-card">
+
+                    {% for advice in result.development_advice %}
+
+                    <div class="development-item">
+
+                        <div class="development-icon">↗</div>
+
+                        <div class="development-info">
+
+                            <h3>{{ advice.title }}</h3>
+
+                            <p>{{ advice.advice }}</p>
+
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="development-item">
+
+                        <div class="development-icon">✓</div>
+
+                        <div class="development-info">
+
+                            <h3>Keep Developing Your Skills</h3>
+
+                            <p>
+                                No specific development rules
+                                were triggered. Continue building
+                                your knowledge, skills and experience.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <!-- Result Information -->
+            <div class="result-note">
+
+                <span>ⓘ</span>
+
+                <p>
+                    These recommendations are generated using
+                    a rule-based expert system. They are intended
+                    to support your career exploration and do not
+                    guarantee employment or professional eligibility.
+                </p>
+
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="results-actions">
+
+                <form method="POST" action="/assessment/retake">
+
+                    <button type="submit" class="btn-secondary">
+
+                        ↻ Retake Assessment
+
+                    </button>
+
+                </form>
+
+                <button type="button"
+                        class="btn-primary"
+                        onclick="window.print()">
+
+                    Save / Print Results
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

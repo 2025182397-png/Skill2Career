@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill2Career | Assessment Completed</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            Skill2Career
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/assessment" class="active">Assessment</a>
+            <a href="/results">Results</a>
+            <a href="/profile">Profile</a>
+        </nav>
+
+    </header>
+
+    <main class="completed-page">
+
+        <!-- Progress Indicator -->
+        <div class="step-progress">
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Field</span>
+            </div>
+
+            <div class="step-line completed-line"></div>
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Profile</span>
+            </div>
+
+            <div class="step-line completed-line"></div>
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Assessment</span>
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <span>Results</span>
+            </div>
+
+        </div>
+
+        <div class="completed-container">
+
+            <div class="completed-card">
+
+                <!-- Success Message -->
+                <div class="completion-header">
+
+                    <div class="success-circle">
+                        <span>✓</span>
+                    </div>
+
+                    <h1>Assessment Completed!</h1>
+
+                    <p>
+                        Great job! You have successfully
+                        completed your career assessment.
+                    </p>
+
+                </div>
+
+                <!-- Completion Progress -->
+                <div class="completion-progress">
+
+                    <div class="progress-info">
+
+                        <span>
+                            {{ answered_questions }} of
+                            {{ total_questions }} Questions Answered
+                        </span>
+
+                        <span>{{ progress }}%</span>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill"
+                             style="width: {{ progress }}%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Assessment Summary -->
+                <h2 class="completion-summary-title">
+                    Assessment Summary
+                </h2>
+
+                <div class="completion-list">
+
+                    {% for category in categories %}
+
+                    <div class="completion-item">
+
+                        <div class="completion-icon">
+                            {{ category.icon }}
+                        </div>
+
+                        <div class="completion-info">
+                            <h3>{{ category.name }}</h3>
+                        </div>
+
+                        <span class="completion-count">
+                            {{ category.answered }}/{{ category.total }}
+                        </span>
+
+                        {% if category.answered == category.total %}
+
+                        <span class="completion-check">✓</span>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Information Message -->
+                <div class="assessment-note">
+
+                    <span>ⓘ</span>
+
+                    <p>
+                        Your assessment is ready for
+                        personalised career recommendations.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="completed-actions">
+
+                <a href="{{ url_for('assessment_question',
+                         question_number=total_questions) }}"
+                   class="btn-secondary">
+
+                    ← Review Answers
+
+                </a>
+
+                <form method="POST" action="/results">
+
+                    <button type="submit" class="btn-primary">
+
+                        View Results →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill2Career | Career Assessment</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            Skill2Career
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/assessment" class="active">Assessment</a>
+            <a href="/results">Results</a>
+            <a href="/profile">Profile</a>
+        </nav>
+
+    </header>
+
+    <main class="assessment-page">
+
+        <!-- Progress Indicator -->
+        <div class="step-progress">
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Field</span>
+            </div>
+
+            <div class="step-line completed-line"></div>
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Profile</span>
+            </div>
+
+            <div class="step-line completed-line"></div>
+
+            <div class="step active">
+                <span class="step-number">3</span>
+                <span>Assessment</span>
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <span>Results</span>
+            </div>
+
+        </div>
+
+        <!-- Page Heading -->
+        <div class="page-heading">
+
+            <h1>Career Assessment</h1>
+
+            <p>
+                Discover career opportunities that match your
+                academic background, experience and skills.
+            </p>
+
+        </div>
+
+        <div class="assessment-container">
+
+            <div class="assessment-card">
+
+                <!-- Assessment Summary -->
+                <div class="assessment-summary">
+
+                    <div class="summary-item">
+                        <span class="summary-icon">▤</span>
+                        <h2>15</h2>
+                        <p>Questions</p>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-item">
+                        <span class="summary-icon">▦</span>
+                        <h2>5</h2>
+                        <p>Categories</p>
+                    </div>
+
+                </div>
+
+                <h2 class="category-heading">
+                    What will be assessed?
+                </h2>
+
+                <!-- Assessment Categories -->
+                <div class="category-list">
+
+                    <div class="category-item">
+
+                        <div class="category-icon">✎</div>
+
+                        <div class="category-info">
+                            <h3>Academic Background</h3>
+                            <p>GPA and field-specific courses</p>
+                        </div>
+
+                        <span class="question-count">
+                            2 Questions
+                        </span>
+
+                    </div>
+
+                    <div class="category-item">
+
+                        <div class="category-icon">▣</div>
+
+                        <div class="category-info">
+                            <h3>Experience</h3>
+                            <p>Internships, projects and research</p>
+                        </div>
+
+                        <span class="question-count">
+                            3 Questions
+                        </span>
+
+                    </div>
+
+                    <div class="category-item">
+
+                        <div class="category-icon">♧</div>
+
+                        <div class="category-info">
+                            <h3>Involvement</h3>
+                            <p>Extracurricular activities and leadership</p>
+                        </div>
+
+                        <span class="question-count">
+                            2 Questions
+                        </span>
+
+                    </div>
+
+                    <div class="category-item">
+
+                        <div class="category-icon">⚙</div>
+
+                        <div class="category-info">
+                            <h3>Skills</h3>
+                            <p>Technical and interpersonal skills</p>
+                        </div>
+
+                        <span class="question-count">
+                            7 Questions
+                        </span>
+
+                    </div>
+
+                    <div class="category-item">
+
+                        <div class="category-icon">☆</div>
+
+                        <div class="category-info">
+                            <h3>Qualification</h3>
+                            <p>Industry certifications</p>
+                        </div>
+
+                        <span class="question-count">
+                            1 Question
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Assessment Reminder -->
+                <div class="assessment-note">
+
+                    <span>ⓘ</span>
+
+                    <p>
+                        Answer each question honestly to receive
+                        career recommendations based on your profile.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="assessment-actions">
+
+                <a href="/profile" class="btn-secondary">
+                    ← Back
+                </a>
+
+                <a href="/assessment/start" class="btn-primary">
+                    Start Assessment →
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

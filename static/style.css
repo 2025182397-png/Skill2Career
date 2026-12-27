@@ -1,0 +1,1939 @@
+
+/* =========================
+   GLOBAL STYLE
+========================= */
+
+:root {
+    --navy: #10104d;
+    --primary: #5034b8;
+    --purple: #7854e8;
+    --lavender: #e5dfff;
+    --background: #f8f8ff;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--navy);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 7%;
+    background: var(--white);
+    border-bottom: 1px solid #e5e0f5;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.logo-icon {
+    font-size: 35px;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background: var(--lavender);
+}
+
+.nav-links a.active {
+    color: white;
+    background: linear-gradient(
+        135deg, #7854e8, #5034b8
+    );
+}
+
+/* =========================
+   HOMEPAGE HERO
+========================= */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 7%;
+    background: linear-gradient(
+        120deg,
+        #ffffff 10%,
+        #f5f3ff 55%,
+        #e5dfff 100%
+    );
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 650px;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--lavender);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #55546e;
+    max-width: 480px;
+    margin-bottom: 35px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 230px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 15px 28px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(
+        135deg, #7854e8, #5034b8
+    );
+    color: white;
+    box-shadow: 0 6px 18px #5034b830;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px #5034b845;
+}
+
+.btn-secondary {
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+}
+
+.btn-secondary:hover {
+    background: var(--lavender);
+}
+
+/* =========================
+   HERO IMAGE
+========================= */
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section {
+    text-align: center;
+    padding: 80px 10%;
+    background: white;
+}
+
+.about-section h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #55546e;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 6%;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        margin: auto;
+    }
+
+    .hero-image img {
+        max-width: 450px;
+    }
+}
+/* Homepage layout adjustment */
+
+.navbar {
+    padding: 15px 7%;
+}
+
+.hero {
+    min-height: calc(100vh - 80px);
+    padding: 35px 7%;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 3.8vw, 52px);
+    margin-bottom: 20px;
+}
+
+.hero-label {
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 12px 24px;
+}
+
+.hero-buttons {
+    gap: 12px;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 600px;
+    mix-blend-mode: multiply;
+    transform: scale(1.5);
+}
+
+.hero-image {
+    overflow: visible;
+}
+
+@media (max-width: 900px) {
+    .hero-image img {
+        transform: scale(1);
+    }
+}
+.hero {
+    overflow: hidden;
+}
+
+/* =========================
+   PAGE 2 - ACADEMIC FIELD
+========================= */
+
+.field-page {
+    min-height: calc(100vh - 80px);
+    padding: 35px 7% 50px;
+    background: linear-gradient(
+        135deg, #ffffff, #f5f3ff, #e5dfff
+    );
+}
+
+/* Progress Indicator */
+
+.step-progress {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 750px;
+    margin: 0 auto 40px;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 80px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #85829b;
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: 1.5px solid #c9c3df;
+    border-radius: 50%;
+    background: white;
+}
+
+.step.active {
+    color: var(--primary);
+}
+
+.step.active .step-number {
+    background: linear-gradient(
+        135deg, #7854e8, #5034b8
+    );
+    color: white;
+    border-color: transparent;
+}
+
+.step-line {
+    flex: 1;
+    height: 2px;
+    background: #d9d4e9;
+    margin-top: 17px;
+}
+
+/* Page Heading */
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-heading h1 {
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.page-heading p {
+    font-size: 16px;
+    color: #55546e;
+}
+
+/* Academic Field Cards */
+
+.field-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.field-card {
+    position: relative;
+    width: calc((100% - 40px) / 3);
+    cursor: pointer;
+}
+
+.field-card input {
+    position: absolute;
+    opacity: 0;
+}
+
+.field-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 155px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1.5px solid #d9d4e9;
+    border-radius: 18px;
+    box-shadow: 0 5px 12px #5034b80a;
+    transition: 0.25s;
+}
+
+.field-icon {
+    font-size: 48px;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.field-card h3 {
+    font-size: 17px;
+    text-align: center;
+    color: var(--navy);
+}
+
+/* Hover Effect */
+
+.field-card:hover .field-card-content {
+    transform: translateY(-4px);
+    border-color: var(--purple);
+    box-shadow: 0 8px 20px #5034b820;
+}
+
+/* Selected Field */
+
+.field-card input:checked + .field-card-content {
+    background: linear-gradient(
+        135deg, #f0ebff, #ded4ff
+    );
+    border: 2px solid var(--purple);
+    box-shadow: 0 6px 18px #5034b825;
+}
+
+.field-card input:focus-visible + .field-card-content {
+    outline: 3px solid var(--purple);
+    outline-offset: 4px;
+}
+
+/* Navigation Buttons */
+
+.field-actions {
+    display: flex;
+    justify-content: space-between;
+    max-width: 850px;
+    margin: 35px auto 0;
+    gap: 15px;
+}
+
+.field-actions button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    min-width: 180px;
+}
+
+.field-actions .btn-secondary {
+    min-width: 120px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+
+    .field-card {
+        width: calc((100% - 20px) / 2);
+    }
+
+    .step {
+        min-width: 55px;
+        font-size: 11px;
+    }
+
+    .field-card-content {
+        min-height: 130px;
+    }
+
+    .field-icon {
+        font-size: 38px;
+    }
+
+    .field-card h3 {
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   PAGE 3 - STUDENT PROFILE
+========================= */
+
+.profile-page {
+    min-height: calc(100vh - 80px);
+    padding: 35px 7% 50px;
+    background: linear-gradient(
+        135deg, #ffffff, #f5f3ff, #e5dfff
+    );
+}
+
+/* Completed Progress Step */
+
+.step.completed {
+    color: var(--primary);
+}
+
+.step.completed .step-number {
+    background: var(--primary);
+    color: white;
+    border-color: transparent;
+}
+
+.completed-line {
+    background: var(--purple);
+}
+
+/* Profile Form */
+
+.profile-form {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.profile-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e5dfff;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px #5034b810;
+}
+
+/* Profile Card Header */
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eeeaf8;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    background: var(--lavender);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+.profile-card-header h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.profile-card-header p {
+    font-size: 14px;
+    color: #85829b;
+}
+
+/* Form Inputs */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #ddd8ed;
+    border-radius: 10px;
+    background: #fcfbff;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #7854e815;
+}
+
+.form-group input::placeholder {
+    color: #a19db3;
+}
+
+/* Automatically Selected Academic Field */
+
+.form-group input[readonly] {
+    background: #f0ebff;
+    border-color: #d9cdfb;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: default;
+}
+
+/* Two Column Form Layout */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.profile-card > .form-group:last-child {
+    margin-bottom: 0;
+}
+
+/* Navigation Buttons */
+
+.profile-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.profile-actions button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    min-width: 180px;
+}
+
+.profile-actions .btn-secondary {
+    min-width: 120px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .profile-actions button {
+        min-width: 130px;
+    }
+
+    .profile-actions .btn-secondary {
+        min-width: 100px;
+    }
+}
+
+/* =========================
+   PAGE 4 - ASSESSMENT OVERVIEW
+========================= */
+
+.assessment-page {
+    min-height: calc(100vh - 80px);
+    padding: 35px 7% 50px;
+    background: linear-gradient(
+        135deg, #ffffff, #f5f3ff, #e5dfff
+    );
+}
+
+.assessment-container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.assessment-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e5dfff;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px #5034b810;
+}
+
+/* Assessment Summary */
+
+.assessment-summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 10px 0 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eeeaf8;
+}
+
+.summary-item {
+    text-align: center;
+}
+
+.summary-icon {
+    font-size: 32px;
+    color: var(--purple);
+}
+
+.summary-item h2 {
+    font-size: 30px;
+    color: var(--primary);
+    margin: 5px 0;
+}
+
+.summary-item p {
+    font-size: 14px;
+    color: #85829b;
+}
+
+.summary-divider {
+    width: 1px;
+    height: 75px;
+    background: #e5dfff;
+}
+
+/* Assessment Categories */
+
+.category-heading {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px;
+    border: 1px solid #eeeaf8;
+    border-radius: 12px;
+    background: #fcfbff;
+    transition: 0.25s;
+}
+
+.category-item:hover {
+    background: #f5f0ff;
+    border-color: #d9cdfb;
+    transform: translateX(4px);
+}
+
+.category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #eee8ff;
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 27px;
+}
+
+.category-info {
+    flex: 1;
+}
+
+.category-info h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.category-info p {
+    font-size: 13px;
+    color: #77738e;
+    line-height: 1.5;
+}
+
+.question-count {
+    background: #eee8ff;
+    color: var(--primary);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Assessment Reminder */
+
+.assessment-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f0ebff;
+    padding: 15px;
+    margin-top: 25px;
+    border-radius: 12px;
+    color: var(--primary);
+}
+
+.assessment-note span {
+    font-size: 23px;
+}
+
+.assessment-note p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Navigation Buttons */
+
+.assessment-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.assessment-actions .btn-secondary {
+    min-width: 120px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .assessment-card {
+        padding: 18px;
+    }
+
+    .assessment-summary {
+        gap: 30px;
+    }
+
+    .category-item {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .category-info {
+        min-width: 140px;
+    }
+
+    .question-count {
+        margin-left: auto;
+    }
+
+    .assessment-actions .btn-primary,
+    .assessment-actions .btn-secondary {
+        font-size: 13px;
+        padding: 12px 15px;
+        min-width: auto;
+    }
+}
+
+/* =========================
+   PAGE 5 - ASSESSMENT QUESTIONS
+========================= */
+
+.question-page {
+    min-height: calc(100vh - 80px);
+    padding: 35px 7% 50px;
+    background: linear-gradient(
+        135deg, #ffffff, #f5f3ff, #e5dfff
+    );
+}
+
+.question-container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* Question Progress Bar */
+
+.question-progress {
+    margin-bottom: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e5dfff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg, #7854e8, #5034b8
+    );
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* Question Card */
+
+.question-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e5dfff;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px #5034b810;
+}
+
+.category-tag {
+    display: inline-block;
+    background: #eee8ff;
+    color: var(--primary);
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.question-title {
+    font-size: clamp(20px, 2.5vw, 26px);
+    line-height: 1.5;
+    margin-bottom: 10px;
+    color: var(--navy);
+}
+
+.question-description {
+    font-size: 14px;
+    color: #85829b;
+    margin-bottom: 25px;
+}
+
+/* Answer Options */
+
+.answer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.answer-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.answer-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.answer-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 60px;
+    padding: 16px 20px;
+    border: 1.5px solid #ddd8ed;
+    border-radius: 12px;
+    background: #fcfbff;
+    transition: 0.25s;
+}
+
+.answer-label {
+    flex: 1;
+    font-size: 15px;
+    color: var(--navy);
+}
+
+/* Custom Radio Button */
+
+.answer-radio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    border: 2px solid #c9c3df;
+    border-radius: 50%;
+}
+
+.answer-radio::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: var(--purple);
+    border-radius: 50%;
+    transform: scale(0);
+    transition: 0.2s;
+}
+
+.answer-check {
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 700;
+    opacity: 0;
+}
+
+/* Hover Effect */
+
+.answer-option:hover .answer-content {
+    background: #f5f0ff;
+    border-color: var(--purple);
+}
+
+/* Selected Answer */
+
+.answer-option input:checked + .answer-content {
+    background: #f0ebff;
+    border-color: var(--purple);
+    box-shadow: 0 0 0 1px var(--purple);
+}
+
+.answer-option input:checked
++ .answer-content .answer-radio {
+    border-color: var(--purple);
+}
+
+.answer-option input:checked
++ .answer-content .answer-radio::after {
+    transform: scale(1);
+}
+
+.answer-option input:checked
++ .answer-content .answer-check {
+    opacity: 1;
+}
+
+.answer-option input:checked
++ .answer-content .answer-label {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.answer-option input:focus-visible + .answer-content {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
+
+/* Navigation Buttons */
+
+.question-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.question-actions button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.question-actions .btn-primary {
+    border: none;
+    min-width: 150px;
+}
+
+.question-actions .btn-secondary {
+    min-width: 130px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .question-card {
+        padding: 20px;
+    }
+
+    .answer-content {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .answer-label {
+        font-size: 14px;
+    }
+
+    .question-actions .btn-primary,
+    .question-actions .btn-secondary {
+        min-width: auto;
+        font-size: 13px;
+        padding: 12px 16px;
+    }
+}
+
+
+/* =========================
+   PAGE 6 - ASSESSMENT COMPLETED
+========================= */
+
+.completed-page {
+    min-height: calc(100vh - 80px);
+    padding: 35px 7% 50px;
+    background: linear-gradient(
+        135deg, #ffffff, #f5f3ff, #e5dfff
+    );
+}
+
+.completed-container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.completed-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e5dfff;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px #5034b810;
+}
+
+/* Completion Header */
+
+.completion-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.success-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 20px;
+    border: 5px solid var(--purple);
+    border-radius: 50%;
+    background: #f0ebff;
+    box-shadow: 0 0 0 8px #f5f0ff;
+    animation: success-pop 0.5s ease-out;
+}
+
+.success-circle span {
+    font-size: 55px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+@keyframes success-pop {
+    0% {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.completion-header h1 {
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--navy);
+}
+
+.completion-header p {
+    font-size: 15px;
+    color: #77738e;
+    line-height: 1.6;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+/* Completion Progress */
+
+.completion-progress {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eeeaf8;
+}
+
+/* Assessment Summary */
+
+.completion-summary-title {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.completion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.completion-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    background: #fcfbff;
+    border: 1px solid #eeeaf8;
+    border-radius: 12px;
+}
+
+.completion-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #eee8ff;
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 24px;
+}
+
+.completion-info {
+    flex: 1;
+}
+
+.completion-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.completion-count {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.completion-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #eee8ff;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Navigation Buttons */
+
+.completed-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.completed-actions button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    min-width: 180px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .completed-card {
+        padding: 20px;
+    }
+
+    .success-circle {
+        width: 85px;
+        height: 85px;
+    }
+
+    .success-circle span {
+        font-size: 45px;
+    }
+
+    .completion-item {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .completion-info h3 {
+        font-size: 13px;
+    }
+
+    .completed-actions .btn-primary,
+    .completed-actions .btn-secondary {
+        min-width: auto;
+        font-size: 13px;
+        padding: 12px 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .success-circle {
+        animation: none;
+    }
+}
+
+/* =========================
+   PAGE 7 - CAREER RECOMMENDATIONS
+========================= */
+
+.results-page {
+    min-height: calc(100vh - 80px);
+    padding: 35px 7% 50px;
+    background: linear-gradient(
+        135deg, #ffffff, #f5f3ff, #e5dfff
+    );
+}
+
+.results-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Student Profile Card */
+
+.result-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #e5dfff;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #5034b810;
+    margin-bottom: 35px;
+}
+
+.result-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    background: #eee8ff;
+    border-radius: 16px;
+    font-size: 35px;
+    color: var(--primary);
+}
+
+.result-profile-info {
+    flex: 1;
+}
+
+.result-profile-info h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.result-profile-info p {
+    font-size: 14px;
+    color: #77738e;
+    line-height: 1.8;
+}
+
+.profile-verified {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    background: #eee8ff;
+    color: var(--primary);
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+/* Results Section */
+
+.results-section {
+    margin-bottom: 35px;
+}
+
+.results-section-title {
+    font-size: 23px;
+    font-weight: 750;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.results-section-description {
+    font-size: 14px;
+    color: #77738e;
+    margin-bottom: 20px;
+}
+
+/* Career Recommendation Cards */
+
+.career-result-card {
+    padding: 25px;
+    margin-bottom: 18px;
+    background: white;
+    border: 1px solid #e5dfff;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #5034b808;
+    transition: 0.25s;
+}
+
+.career-result-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #5034b815;
+}
+
+.top-career {
+    border: 2px solid var(--purple);
+    box-shadow: 0 6px 25px #5034b815;
+}
+
+.career-result-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eeeaf8;
+}
+
+.career-rank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    background: #eee8ff;
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.top-career .career-rank {
+    background: linear-gradient(
+        135deg, #7854e8, #5034b8
+    );
+    color: white;
+}
+
+.career-result-info {
+    flex: 1;
+}
+
+.recommendation-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 5px;
+}
+
+.career-result-info h3 {
+    font-size: 22px;
+    color: var(--navy);
+}
+
+.career-award {
+    font-size: 32px;
+    color: var(--purple);
+}
+
+/* Explanation Facility */
+
+.career-explanation {
+    padding: 20px 0;
+}
+
+.career-explanation h4,
+.matched-conditions h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.career-explanation p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #77738e;
+}
+
+/* Matched Rule Conditions */
+
+.condition-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px;
+    background: #f5f3ff;
+    border-radius: 12px;
+}
+
+.condition-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.condition-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e5dfff;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.matched-rule {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Personal Development Suggestions */
+
+.development-card {
+    background: white;
+    border: 1px solid #e5dfff;
+    border-radius: 18px;
+    padding: 10px 25px;
+    box-shadow: 0 5px 20px #5034b808;
+}
+
+.development-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eeeaf8;
+}
+
+.development-item:last-child {
+    border-bottom: none;
+}
+
+.development-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #eee8ff;
+    border-radius: 10px;
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.development-info h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+    color: var(--navy);
+}
+
+.development-info p {
+    font-size: 14px;
+    color: #77738e;
+    line-height: 1.8;
+}
+
+/* No Matching Career */
+
+.no-results-card {
+    padding: 35px;
+    text-align: center;
+    background: white;
+    border: 1px solid #e5dfff;
+    border-radius: 18px;
+}
+
+.no-results-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    background: #eee8ff;
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 35px;
+}
+
+.no-results-card h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.no-results-card p {
+    font-size: 14px;
+    color: #77738e;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+/* Result Information */
+
+.result-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #eee8ff;
+    padding: 18px;
+    border-radius: 12px;
+    color: var(--primary);
+}
+
+.result-note span {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.result-note p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Navigation Buttons */
+
+.results-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.results-actions button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.results-actions .btn-primary {
+    border: none;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .result-profile-card,
+    .career-result-card {
+        padding: 18px;
+    }
+
+    .result-avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 25px;
+    }
+
+    .result-profile-info h2 {
+        font-size: 18px;
+    }
+
+    .career-result-info h3 {
+        font-size: 18px;
+    }
+
+    .career-rank {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .condition-list {
+        grid-template-columns: 1fr;
+    }
+
+    .results-section-title {
+        font-size: 20px;
+    }
+
+    .results-actions {
+        flex-direction: column;
+    }
+
+    .results-actions form,
+    .results-actions button {
+        width: 100%;
+    }
+}
+
+/* Save / Print Results */
+
+@media print {
+
+    .navbar,
+    .step-progress,
+    .results-actions {
+        display: none !important;
+    }
+
+    body,
+    .results-page {
+        background: white !important;
+    }
+
+    .results-page {
+        padding: 0;
+    }
+
+    .results-container {
+        max-width: 100%;
+    }
+
+    .career-result-card,
+    .result-profile-card,
+    .development-card {
+        box-shadow: none;
+    }
+
+    .career-result-card,
+    .result-profile-card,
+    .development-item {
+        break-inside: avoid;
+    }
+
+    .career-result-card:hover {
+        transform: none;
+    }
+}
+
+/* ========================================
+   CAREER MATCH SCORE
+======================================== */
+
+.career-match-summary {
+    background: #f8f6ff;
+    border: 1px solid #e5dfff;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.match-score-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.match-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.exact-match {
+    background: #e6f7ee;
+    color: #16834a;
+}
+
+.partial-match {
+    background: #fff1d9;
+    color: #a66b12;
+}
+
+.match-percentage {
+    font-size: 30px;
+    font-weight: 700;
+    color: #5034b8;
+}
+
+.match-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e5dfff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.match-progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #5034b8,
+        #9275f5
+    );
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+.match-count {
+    font-size: 13px;
+    color: #77738c;
+    margin: 10px 0 0;
+}
+
+
+/* ========================================
+   AREAS FOR IMPROVEMENT
+======================================== */
+
+.improvement-section {
+    margin-top: 24px;
+    margin-bottom: 20px;
+}
+
+.improvement-section h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #10104d;
+    margin-bottom: 14px;
+}
+
+.improvement-card {
+    background: #fffaf2;
+    border: 1px solid #f4e2bf;
+    border-left: 4px solid #d9a441;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.improvement-card h5 {
+    color: #94621c;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.improvement-card p {
+    font-size: 13px;
+    color: #625b50;
+    line-height: 1.7;
+    margin: 4px 0;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+    .career-match-summary {
+        padding: 15px;
+    }
+
+    .match-percentage {
+        font-size: 25px;
+    }
+
+    .match-type {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    .improvement-card {
+        padding: 13px;
+    }
+}
+
+@media print {
+
+    .career-match-summary,
+    .improvement-card,
+    .match-progress-fill,
+    .match-type {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .improvement-card {
+        break-inside: avoid;
+    }
+}

@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill2Career | Assessment Questions</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            Skill2Career
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/assessment" class="active">Assessment</a>
+            <a href="/results">Results</a>
+            <a href="/profile">Profile</a>
+        </nav>
+
+    </header>
+
+    <main class="question-page">
+
+        <!-- Progress Indicator -->
+        <div class="step-progress">
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Field</span>
+            </div>
+
+            <div class="step-line completed-line"></div>
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Profile</span>
+            </div>
+
+            <div class="step-line completed-line"></div>
+
+            <div class="step active">
+                <span class="step-number">3</span>
+                <span>Assessment</span>
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <span>Results</span>
+            </div>
+
+        </div>
+
+        <!-- Page Heading -->
+        <div class="page-heading">
+
+            <h1>Career Assessment</h1>
+
+            <p>Let's discover your career potential.</p>
+
+        </div>
+
+        <div class="question-container">
+
+            <!-- Question Progress Bar -->
+            <div class="question-progress">
+
+                <div class="progress-info">
+
+                    <span>
+                        Question {{ question_number }}
+                        of {{ total_questions }}
+                    </span>
+
+                    <span>{{ progress }}%</span>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill"
+                         style="width: {{ progress }}%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Question Form -->
+            <form method="POST"
+                  action="{{ url_for('assessment_question',
+                  question_number=question_number) }}">
+
+                <div class="question-card">
+
+                    <!-- Question Category -->
+                    <span class="category-tag">
+                        {{ question.category }}
+                    </span>
+
+                    <!-- Dynamic Question -->
+                    <h2 class="question-title">
+                        {{ question.question }}
+                    </h2>
+
+                    <p class="question-description">
+                        Select the option that best describes you.
+                    </p>
+
+                    <!-- Dynamic Answer Options -->
+                    <div class="answer-list">
+
+                        {% for value, label in question.options %}
+
+                        <label class="answer-option">
+
+                            <input type="radio"
+                                   name="answer"
+                                   value="{{ value }}"
+                                   {% if selected_answer == value %}
+                                   checked
+                                   {% endif %}
+                                   required>
+
+                            <div class="answer-content">
+
+                                <span class="answer-radio"></span>
+
+                                <span class="answer-label">
+                                    {{ label }}
+                                </span>
+
+                                <span class="answer-check">✓</span>
+
+                            </div>
+
+                        </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="question-actions">
+
+                    {% if question_number > 1 %}
+
+                    <button type="submit"
+                            name="action"
+                            value="previous"
+                            class="btn-secondary"
+                            formnovalidate>
+
+                        ← Previous
+
+                    </button>
+
+                    {% else %}
+
+                    <a href="/assessment"
+                       class="btn-secondary">
+
+                        ← Back
+
+                    </a>
+
+                    {% endif %}
+
+                    <button type="submit"
+                            name="action"
+                            value="next"
+                            class="btn-primary">
+
+                        {% if question_number == total_questions %}
+
+                            Finish Assessment →
+
+                        {% else %}
+
+                            Next →
+
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

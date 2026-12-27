@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill2Career | Your Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            Skill2Career
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/field" class="active">Assessment</a>
+            <a href="/results">Results</a>
+            <a href="/profile">Profile</a>
+        </nav>
+
+    </header>
+
+    <main class="profile-page">
+
+        <!-- Progress Indicator -->
+        <div class="step-progress">
+
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span>Field</span>
+            </div>
+
+            <div class="step-line completed-line"></div>
+
+            <div class="step active">
+                <span class="step-number">2</span>
+                <span>Profile</span>
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <span>Assessment</span>
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <span>Results</span>
+            </div>
+
+        </div>
+
+        <!-- Page Heading -->
+        <div class="page-heading">
+
+            <h1>Your Profile</h1>
+
+            <p>Tell us a little about yourself.</p>
+
+        </div>
+
+        <!-- Student Profile Form -->
+        <form method="POST" action="/profile"
+              class="profile-form">
+
+            <div class="profile-card">
+
+                <div class="profile-card-header">
+
+                    <div class="profile-avatar">♙</div>
+
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Complete your student profile</p>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="full_name">Full Name</label>
+
+                    <input type="text"
+                           id="full_name"
+                           name="full_name"
+                           placeholder="Enter your full name"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="academic_field">
+                        Academic Field
+                    </label>
+
+                    <input type="text"
+                           id="academic_field"
+                           value="{{ academic_field }}"
+                           readonly>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="study_level">
+                            Study Level
+                        </label>
+
+                        <select id="study_level"
+                                name="study_level" required>
+
+                            <option value="">
+                                Select study level
+                            </option>
+
+                            <option value="Diploma">Diploma</option>
+                            <option value="Degree">Degree</option>
+                            <option value="Master">Master's</option>
+                            <option value="PhD">PhD</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="current_year">
+                            Current Year of Study
+                        </label>
+
+                        <select id="current_year"
+                                name="current_year" required>
+
+                            <option value="">Select year</option>
+                            <option value="1">Year 1</option>
+                            <option value="2">Year 2</option>
+                            <option value="3">Year 3</option>
+                            <option value="4">Year 4</option>
+                            <option value="5">Year 5</option>
+                            <option value="6">Year 6</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="expected_graduation_year">
+                        Expected Graduation Year
+                    </label>
+
+                    <input type="number"
+                           id="expected_graduation_year"
+                           name="expected_graduation_year"
+                           placeholder="e.g. 2028"
+                           min="2026"
+                           max="2040"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="profile-actions">
+
+                <a href="/field" class="btn-secondary">
+                    ← Back
+                </a>
+
+                <button type="submit" class="btn-primary">
+                    Continue →
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill2Career | Academic Field</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            Skill2Career
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/field" class="active">Assessment</a>
+            <a href="/results">Results</a>
+            <a href="/profile">Profile</a>
+        </nav>
+
+    </header>
+
+    <main class="field-page">
+
+        <!-- Progress Indicator -->
+        <div class="step-progress">
+
+            <div class="step active">
+                <span class="step-number">1</span>
+                <span>Field</span>
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <span>Profile</span>
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <span>Assessment</span>
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <span>Results</span>
+            </div>
+
+        </div>
+
+        <!-- Page Heading -->
+        <div class="page-heading">
+
+            <h1>Choose Your Academic Field</h1>
+
+            <p>
+                Select one field to customise
+                your career assessment.
+            </p>
+
+        </div>
+
+        <!-- Academic Field Selection -->
+        <form method="POST" action="/field">
+
+            <div class="field-grid">
+
+                <label class="field-card">
+                    <input type="radio" name="field"
+                           value="Engineering" required>
+
+                    <div class="field-card-content">
+                        <span class="field-icon">⚙</span>
+                        <h3>Engineering</h3>
+                    </div>
+                </label>
+
+                <label class="field-card">
+                    <input type="radio" name="field"
+                           value="Law">
+
+                    <div class="field-card-content">
+                        <span class="field-icon">⚖</span>
+                        <h3>Law</h3>
+                    </div>
+                </label>
+
+                <label class="field-card">
+                    <input type="radio" name="field"
+                           value="Business">
+
+                    <div class="field-card-content">
+                        <span class="field-icon">▥</span>
+                        <h3>Business</h3>
+                    </div>
+                </label>
+
+                <label class="field-card">
+                    <input type="radio" name="field"
+                           value="Computer Science">
+
+                    <div class="field-card-content">
+                        <span class="field-icon">&lt;/&gt;</span>
+                        <h3>Computer Science</h3>
+                    </div>
+                </label>
+
+                <label class="field-card">
+                    <input type="radio" name="field"
+                           value="Architecture">
+
+                    <div class="field-card-content">
+                        <span class="field-icon">♜</span>
+                        <h3>Architecture</h3>
+                    </div>
+                </label>
+
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="field-actions">
+
+                <a href="/" class="btn-secondary">
+                    ← Back
+                </a>
+
+                <button type="submit" class="btn-primary">
+                    Continue →
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
