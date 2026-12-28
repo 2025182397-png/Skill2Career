@@ -119,6 +119,11 @@
                         Select the option that best describes you.
                     </p>
 
+                    <details>
+                        <summary>Why am I being asked this?</summary>
+                        <p>{% if why %}Your answer is tested by {{ why|length }} career rule(s) in your field: Rule {{ why|join(", ") }}.{% else %}No career rule in your field uses this answer; it may only affect development advice.{% endif %}</p>
+                    </details>
+
                     <!-- Dynamic Answer Options -->
                     <div class="answer-list">
 

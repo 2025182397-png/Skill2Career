@@ -252,38 +252,14 @@ def generate_recommendation(student_profile):
             "development_advice": []
         }
 
-    # Find exact career matches
-    exact_matches = get_matched_careers(student_profile)
-
-    if exact_matches:
-
-        ranked_careers = rank_careers(exact_matches)
-
-        careers = []
-
-        for career in ranked_careers:
-
-            result = calculate_rule_match(
-                student_profile,
-                career
-            )
-
-            result["match_type"] = "Exact Match"
-
-            careers.append(result)
-
+    # Exact matches rank first (100%), partial matches fill up to three
+    careers = get_partial_matches(student_profile)
+    if not careers:
+        matching_method = "No Match"
+    elif careers[0]["match_type"] == "Exact Match":
         matching_method = "Exact Matching"
-
     else:
-
-        # Find partial matches if no exact match exists
-        careers = get_partial_matches(student_profile)
-
-        matching_method = (
-            "Partial Matching"
-            if careers
-            else "No Match"
-        )
+        matching_method = "Partial Matching"
 
     # Generate personal development advice
     development_advice = get_development_advice(

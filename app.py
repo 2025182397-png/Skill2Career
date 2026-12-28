@@ -1,4 +1,5 @@
 
+import os
 import sys
 from pathlib import Path
 
@@ -16,9 +17,10 @@ from assessment_service import process_assessment
 from database_operations import get_saved_results
 from inference_engine import generate_recommendation
 from explanation_facility import generate_career_explanation
+from chaining import forward_chain, backward_chain
+from inference_engine import get_rules_by_field
 
 app = Flask(__name__)
-import os
 import secrets
 
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
@@ -51,6 +53,7 @@ def choose_field():
             session.pop("student_info", None)
             session.pop("answers", None)
             session.pop("assessment_id", None)
+            session.pop("goal_facts", None)
 
         session["academic_field"] = selected_field
 
@@ -244,6 +247,8 @@ def assessment_question(question_number):
 
     return render_template(
         "question.html",
+        why=sorted(r["rule_id"] for r in get_rules_by_field(session["academic_field"])
+                   if attribute in r["conditions"]),
         question=question,
         question_number=question_number,
         total_questions=total_questions,
@@ -406,9 +411,36 @@ def results():
         "results.html",
         student_info=student_info,
         academic_field=academic_field,
-        result=saved_results
+        result=saved_results,
+        trace=forward_chain(student_profile)[1]
     )
 
+
+
+@app.route("/goal", methods=["GET", "POST"])
+def goal_check():
+    field = session.get("academic_field")
+    if not field:
+        return redirect(url_for("choose_field"))
+    careers = sorted({r["career"] for r in get_rules_by_field(field)})
+    goal = request.args.get("career")
+    if goal not in careers:
+        goal = None
+    if request.args.get("reset"):
+        session["goal_facts"] = {}
+        return redirect(url_for("goal_check", career=goal))
+    facts = session.get("goal_facts", {})
+    result = backward_chain(goal, field, facts) if goal else None
+    questions = {q["attribute"]: q for q in QUESTIONS}
+    if request.method == "POST" and result and result["status"] == "ask":
+        answer = request.form.get("answer")
+        if answer not in [v for v, _ in questions[result["attribute"]]["options"]]:
+            return "Please select a valid answer.", 400
+        session["goal_facts"] = {**facts, result["attribute"]: answer}
+        return redirect(url_for("goal_check", career=goal))
+    question = questions.get(result["attribute"]) if result and result["status"] == "ask" else None
+    return render_template("goal.html", field=field, careers=careers, goal=goal,
+                           result=result, question=question)
 
 
 @app.route("/assessment/retake", methods=["POST"])

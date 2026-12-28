@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill2Career | Career Goal Check</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header class="navbar"><a href="/" class="logo"><span class="logo-icon">✦</span> Skill2Career</a>
+<nav class="nav-links"><a href="/">Home</a><a href="/assessment">Assessment</a><a href="/results">Results</a><a href="/goal" class="active">Goal Check</a></nav></header>
+<main class="question-page"><div class="page-heading"><h1>Career Goal Check</h1><p>Backward chaining: pick a goal and the system looks for the facts that prove it.</p></div>
+<div class="question-container">
+<form method="GET" class="question-card"><h2 class="question-title">Which {{ field }} career is your goal?</h2>
+<select name="career">{% for c in careers %}<option {% if c==goal %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+<button class="btn-primary" name="reset" value="1">Check goal</button></form>
+{% if result and result.status=="ask" %}
+<form method="POST" class="question-card"><h2 class="question-title">{{ question.question }}</h2>
+<p><strong>Why am I asking?</strong> Rule {{ result.rule_id }} needs {{ result.attribute.replace("_"," ") }} to be {{ result.allowed|join(" or ") }} to conclude {{ goal }}.</p>
+{% for value,label in question.options %}<p><label><input type="radio" name="answer" value="{{ value }}" required> {{ label }}</label></p>{% endfor %}
+<button class="btn-primary">Next →</button></form>
+{% elif result %}
+<div class="question-card"><h2 class="question-title">{{ goal }}: {{ "Goal proven" if result.status=="proven" else "Goal not proven" }}</h2>
+<p>Rule {{ result.activation }} activated the {{ field }} rules, then Rule {{ result.rule_id }} was tested.</p>
+{% for c in result.checks %}<p>{{ "✓" if c.ok else "✗" }} <strong>{{ c.name }}</strong>: you have {{ c.value }}{% if not c.ok %}; required {{ c.required }}{% endif %}</p>{% endfor %}</div>
+{% endif %}</div></main></body></html>

@@ -176,9 +176,18 @@
 
                         </div>
 
+                        {% if career.unmatched_conditions %}
+                        <div class="matched-conditions">
+                            <h4>Requirements Not Yet Met</h4>
+                            {% for c in career.unmatched_conditions %}
+                            <p>✗ {{ c.attribute }}: you have {{ c.current }}; required {{ c.required }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
                         <div class="matched-rule">
 
-                            <span>✓ All rule conditions matched</span>
+                            <span>{{ career.match_type }}: {{ career.matched_count }}/{{ career.total_conditions }} conditions ({{ career.match_percentage }}%)</span>
 
                             <span>Rule {{ career.rule_id }}</span>
 
@@ -195,11 +204,11 @@
 
                         <div class="no-results-icon">ⓘ</div>
 
-                        <h3>No Exact Career Match Found</h3>
+                        <h3>No Career Match Found</h3>
 
                         <p>
                             Your current assessment profile does
-                            not fully match the available career
+                            not meet at least half of any career
                             rules in our knowledge base.
                         </p>
 
@@ -269,6 +278,14 @@
 
                 </div>
 
+            </div>
+
+            <div class="results-section">
+                <details>
+                    <summary>Forward chaining trace (fired rules)</summary>
+                    {% for line in trace %}<p>{{ line }}</p>{% endfor %}
+                </details>
+                <p><a href="/goal" class="btn-secondary">Check a career goal (backward chaining)</a></p>
             </div>
 
             <!-- Result Information -->

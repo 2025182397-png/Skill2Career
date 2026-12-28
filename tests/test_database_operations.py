@@ -1,4 +1,4 @@
-from database_operations import create_student, create_assessment
+from backend.database_operations import create_student, create_assessment
 
 student_id = create_student(
     "Test Student 2",
